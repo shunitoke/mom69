@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #ff69b4;
+  --foreground: #ffffff;
 }
 
 @theme inline {
@@ -12,15 +12,160 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: linear-gradient(135deg, #ff69b4, #ff1493, #ff69b4, #da70d6, #ff69b4);
+  background-size: 400% 400%;
+  animation: gradientBG 3s ease infinite;
+  color: var(--foreground);
+  font-family: 'Comic Sans MS', 'Papyrus', cursive;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='48' viewport='0 0 100 100' style='fill:black;font-size:24px;'><text y='50%'>💖</text></svg>") 16 0, auto;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes rainbow {
+  0% { color: #ff0000; text-shadow: 0 0 20px #ff0000; }
+  14% { color: #ff7f00; text-shadow: 0 0 20px #ff7f00; }
+  28% { color: #ffff00; text-shadow: 0 0 20px #ffff00; }
+  42% { color: #00ff00; text-shadow: 0 0 20px #00ff00; }
+  57% { color: #0000ff; text-shadow: 0 0 20px #0000ff; }
+  71% { color: #4b0082; text-shadow: 0 0 20px #4b0082; }
+  85% { color: #9400d3; text-shadow: 0 0 20px #9400d3; }
+  100% { color: #ff0000; text-shadow: 0 0 20px #ff0000; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-30px) rotate(3deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+  20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(5deg); }
+  75% { transform: translateY(20px) rotate(-5deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+@keyframes disco {
+  0% { background-color: #ff0000; }
+  16% { background-color: #ff7f00; }
+  33% { background-color: #ffff00; }
+  50% { background-color: #00ff00; }
+  66% { background-color: #0000ff; }
+  83% { background-color: #9400d3; }
+  100% { background-color: #ff0000; }
+}
+
+.rainbow-text {
+  animation: rainbow 2s linear infinite;
+  font-weight: bold;
+}
+
+.bounce {
+  animation: bounce 0.5s ease infinite;
+}
+
+.shake {
+  animation: shake 0.5s ease infinite;
+}
+
+.spin {
+  animation: spin 2s linear infinite;
+}
+
+.pulse {
+  animation: pulse 1s ease infinite;
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.sparkle {
+  animation: sparkle 0.5s ease infinite;
+}
+
+.marquee {
+  animation: marquee 10s linear infinite;
+}
+
+.blink {
+  animation: blink 0.5s step-end infinite;
+}
+
+.disco {
+  animation: disco 1s linear infinite;
+}
+
+.glitter {
+  background: linear-gradient(90deg, #ff69b4, #ffd700, #ff69b4, #00ffff, #ff69b4);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glitter 2s linear infinite;
+}
+
+@keyframes glitter {
+  to { background-position: 200% center; }
+}
+
+.heart-cursor::after {
+  content: '💖';
+  position: absolute;
+  animation: float 2s ease infinite;
+}
+
+::-webkit-scrollbar {
+  width: 20px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(#ff69b4, #da70d6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ffd700, #ff1493);
+  border-radius: 10px;
+  border: 3px solid #ff69b4;
+}
+
+::selection {
+  background: #ffd700;
+  color: #ff1493;
 }
