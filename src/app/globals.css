@@ -17,7 +17,7 @@ body {
   background-size: 400% 400%;
   animation: gradientBG 3s ease infinite;
   color: var(--foreground);
-  font-family: 'Comic Sans MS', 'Papyrus', cursive;
+  font-family: 'Rubik Bubbles', 'Pacifico', 'Comic Sans MS', cursive;
   overflow-x: hidden;
   cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='48' viewport='0 0 100 100' style='fill:black;font-size:24px;'><text y='50%'>💖</text></svg>") 16 0, auto;
 }
